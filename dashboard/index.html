@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Which pre-token protocol is worth farming next, and what do I do about it?</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+<section class="model">
+  <h2>How the value is worked out</h2>
+  <p>Implied value = TVL &times; category multiple &times; growth (7-day TVL change, clamped to &plusmn;30%) &times; age (months running with no token, up to +20%) &times; chains. It is the radar&rsquo;s own claim, from the snapshot&rsquo;s figures alone — never a hardcoded list of names. A protocol &ldquo;records no token&rdquo; when DefiLlama records none for it; that is not proof it has none.</p>
+  <p class="note">Watchlist = the 40 protocols at or above $50M TVL that record no token and are not a wrapped, staked or bridged product of a token that trades. The board also covers every eligible protocol below the floor — 158 more — because the floor is a starting line, not the whole radar.</p>
+</section>
+<section class="controls">
+  <label>Search <input id="q" type="search" placeholder="Protocol name or slug" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label><input id="wl" type="checkbox"> Watchlist only</label>
+  <button id="reset" type="button">Reset</button>
+</section>
+<main>
+  <section id="detail" class="detail" hidden></section>
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+      <th data-sort="tvl_usd">TVL</th><th data-sort="change_7d">7d</th><th data-sort="implied_value_usd">Implied value</th><th>Farm</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+</main>
+<footer>Data: DefiLlama snapshot, 2026-11-14. Implied values are this radar&rsquo;s estimates, not investment advice. Snapshot as of 2026-11-14.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
