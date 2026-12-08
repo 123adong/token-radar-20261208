@@ -16,7 +16,8 @@
 </header>
 <section class="model">
   <h2>How the value is worked out</h2>
-  <p>Implied value = TVL &times; category multiple &times; growth (7-day TVL change, clamped to &plusmn;30%) &times; age (months running with no token, up to +20%) &times; chains. It is the radar&rsquo;s own claim, from the snapshot&rsquo;s figures alone — never a hardcoded list of names. A protocol &ldquo;records no token&rdquo; when DefiLlama records none for it; that is not proof it has none.</p>
+  <p>Implied value = A &times; TVL<sup>&alpha;</sup> &times; category factor &times; growth (7-day TVL change, clamped to &minus;40%/+80%, weight 0.5) &times; age (months running with no token, up to +15%) &times; chains. A and &alpha; are fitted from this snapshot itself: among its 116 protocols that already trade, log market cap = 4.10 + 0.68 &times; log TVL, so value grows slower than TVL — big protocols are worth less per TVL dollar. Each category&rsquo;s factor is its mean log-residual against that fit, shrunk toward 1. Growth is dampened on purpose: a big 7-day spike slightly predicts a lower market-cap/TVL ratio in this snapshot, so spikes mean-revert. Age shows no such link, so it stays small. It is the radar&rsquo;s own claim, from the snapshot&rsquo;s figures alone — never a hardcoded list of names. A protocol &ldquo;records no token&rdquo; when DefiLlama records none for it; that is not proof it has none.</p>
+  <div id="calib" class="calib"></div>
   <p class="note">Watchlist = the 40 protocols at or above $50M TVL that record no token and are not a wrapped, staked or bridged product of a token that trades. The board also covers every eligible protocol below the floor — 158 more — because the floor is a starting line, not the whole radar.</p>
 </section>
 <section class="controls">
@@ -36,6 +37,14 @@
     <tbody id="rows"></tbody>
   </table>
   <p class="count" id="count"></p>
+  <section class="live">
+    <h2>Already trades — not ranked</h2>
+    <p class="note">These protocols already have a token, so the board shows the market&rsquo;s own value for them, never a model&rsquo;s. They are here so the board&rsquo;s pre-token rows are never mixed up with tokens that trade.</p>
+    <table id="livetab">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th></tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </section>
 </main>
 <footer>Data: DefiLlama snapshot, 2026-11-14. Implied values are this radar&rsquo;s estimates, not investment advice. Snapshot as of 2026-11-14.</footer>
 <script src="../data.js"></script>

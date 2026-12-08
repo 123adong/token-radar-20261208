@@ -11,6 +11,13 @@ h1::after { content: " ◆"; color: var(--acc); }
 .model h2 { margin: 0 0 6px; font-size: 15px; color: var(--acc); text-transform: uppercase; letter-spacing: 1px; }
 .model p { margin: 4px 0; color: var(--ink); }
 .model .note { color: var(--mut); font-size: 13px; }
+.calib { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+.calib p { color: var(--mut); font-size: 13px; }
+.live { margin-top: 22px; }
+.live h2 { margin: 0 0 4px; font-size: 15px; color: var(--acc); text-transform: uppercase; letter-spacing: 1px; }
+.live .note { color: var(--mut); font-size: 13px; margin: 0 0 10px; }
+.live table { width: 100%; }
+.live tbody tr { cursor: default; }
 .controls { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; padding: 16px 28px 0; }
 .controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); text-transform: uppercase; letter-spacing: .6px; }
 .controls input, .controls select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14px; min-width: 180px; }

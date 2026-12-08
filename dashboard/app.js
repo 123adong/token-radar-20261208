@@ -37,6 +37,28 @@
     '<span>Snapshot ' + esc(R.as_of || '') + '</span>' +
     '<span>Top implied value ' + money(rows.length ? rows[0].implied_value_usd : 0) + '</span>';
 
+  // Calibration, fitted from this snapshot's traded protocols: show the fit and
+  // the category factors, so the model can be checked, not just trusted.
+  var cal = R.calibration || null;
+  if (cal) {
+    var facs = (cal.category_factors || []).filter(function (f) { return f.n >= 3; });
+    $('calib').innerHTML = '<p class="note">Calibration, fitted at run time from ' + cal.tokened_n +
+      ' traded protocols in this snapshot: log market cap = ' + cal.intercept + ' + ' + cal.alpha +
+      ' &times; log TVL. Category factors (shrunk mean log-residuals, categories with 3+ traded protocols): ' +
+      facs.map(function (f) { return esc(f.category) + ' &times;' + f.factor.toFixed(2) + ' (n=' + f.n + ')'; }).join(', ') +
+      '. Categories with fewer traded protocols use &times;1.00.</p>';
+  }
+
+  // Protocols that already trade, by market cap: the market's own value, not a model.
+  var live = R.live || [];
+  $('liverows').innerHTML = live.map(function (p) {
+    return '<tr><td><b>' + esc(p.name) + '</b><br><span class="tag">' + esc(p.slug) + '</span></td>' +
+      '<td>' + esc(p.category || '—') + '</td>' +
+      '<td class="num">' + money(p.tvl_usd) + '</td>' +
+      '<td class="num">' + money(p.mcap_usd) + '</td>' +
+      '<td class="num">' + (p.mcap_usd / p.tvl_usd).toFixed(2) + '&times;</td></tr>';
+  }).join('');
+
   function filtered() {
     var q = state.q.trim().toLowerCase();
     var list = rows.filter(function (r) {
@@ -88,6 +110,12 @@
       '<span>Category <b>' + esc(r.category || '—') + '</b></span>' +
       '<span>Chains <b>' + esc((r.chains || []).slice(0, 5).join(', ') + ((r.chains || []).length > 5 ? ' +' + ((r.chains || []).length - 5) + ' more' : '')) + '</b></span>' +
       '<span>Listed <b>' + esc(r.listed_at || 'unknown') + '</b></span></div>' +
+      '<p class="note">Value breakdown: base A &times; TVL<sup>&alpha;</sup> ' + money(r.base_value_usd || 0) +
+      ' &times; category ' + (r.category_factor === undefined ? '—' : r.category_factor.toFixed(2)) +
+      ' &times; growth ' + (r.growth_factor === undefined ? '—' : r.growth_factor.toFixed(2)) +
+      ' &times; age ' + (r.age_factor === undefined ? '—' : r.age_factor.toFixed(2)) +
+      ' &times; chains ' + (r.chain_factor === undefined ? '—' : r.chain_factor.toFixed(2)) +
+      ' = ' + money(r.implied_value_usd) + '. Each factor is computed from this snapshot, not typed in by hand.</p>' +
       '<p>Records no token in the snapshot, and is not a wrapped, staked or bridged product of a token that trades. ' +
       'The implied value is this radar&rsquo;s estimate from TVL, 7-day growth, no-token age and chain count — not a prediction that a token will launch, or when.</p>' +
       '<h3>How to farm it</h3><ol>' + r.farm_steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
@@ -104,7 +132,8 @@
     var m = h.match(/^#\/detail\/(.+)$/);
     if (m) { showDetail(decodeURIComponent(m[1])); return; }
     var f = h.match(/^#\/filter\/(.+)$/);
-    if (f) { state.cat = decodeURIComponent(f[1]); $('cat').value = state.cat; render(); return; }
+    if (f) { $('detail').hidden = true; state.cat = decodeURIComponent(f[1]); $('cat').value = state.cat; render(); return; }
+    $('detail').hidden = true;
     render();
   }
 
