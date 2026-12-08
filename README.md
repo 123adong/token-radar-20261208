@@ -11,11 +11,17 @@ board, a detail view for each protocol and the steps to farm it.
 
 ## How the value is worked out
 
-Implied value = TVL × category multiple × growth (7-day TVL change, clamped to
-±30%) × age (months running with no token, up to +20%) × chains. It is this
-radar's own claim, from the snapshot's figures alone — never a hardcoded list of
-names. A protocol "records no token" when DefiLlama records none for it; that is
-not proof it has none.
+Implied value = A × TVL^α × category factor × growth (7-day TVL change, clamped
+to −40%/+80%, weight 0.5) × age (months running with no token, up to +15%) ×
+chains. A and α are fitted at run time from the snapshot itself: among its 116
+protocols that already trade, log market cap = 4.10 + 0.68 × log TVL, so value
+grows slower than TVL. Each category's factor is its mean log-residual against
+that fit, shrunk toward 1 and capped at 0.4–2.5. Growth is dampened on purpose:
+a big 7-day spike slightly predicts a lower market-cap/TVL ratio in this
+snapshot, so spikes mean-revert. Age shows no such link, so it stays small. It
+is this radar's own claim, from the snapshot's figures alone — never a hardcoded
+list of names. A protocol "records no token" when DefiLlama records none for it;
+that is not proof it has none.
 
 The board covers all 198 eligible protocols: the 40 on the snapshot's watchlist
 (at or above $50M TVL) plus 158 more below the floor.
